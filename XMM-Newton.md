@@ -1,0 +1,1 @@
+# A short note on the data reduction of XMM-Newton
