@@ -45,6 +45,7 @@ Decompress the data to any directory you want but do remember where it is. In th
 %>>evselect table=2640_0741330101_EPN_U002_ImagingEvts.ds:EVENTS withfilteredset=true filteredset=filtered.fits keepfilteroutput=true destruct=true expression='(gti(gti.fits,TIME) && (PI in [100:15000]) && (PATTERN<=4))'
 </pre></code>
 * Create a sky image and select source and background region:
+Please refer to the [thread](https://www.cosmos.esa.int/web/xmm-newton/sas-thread-pn-spectrum) of EPIC-pn to learn more about how to select regions with ds9.
 <pre><code>%>>evselect table=filtered.fits withimageset=true imageset=image4040.fits xcolumn=X ycolumn=Y imagebinning=binSize ximagebinsize=40 yimagebinsize=40
 %>>ds9 image4040.fit
 </pre></code>
