@@ -44,9 +44,19 @@ Decompress the data to any directory you want but do remember where it is. In th
 %>>tabgtigen table=rate.fits expression='RATE<=0.1' gtiset=gti.fits
 %>>evselect table=2640_0741330101_EPN_U002_ImagingEvts.ds:EVENTS withfilteredset=true filteredset=filtered.fits keepfilteroutput=true destruct=true expression='(gti(gti.fits,TIME) && (PI in [100:15000]) && (PATTERN<=4))'
 </pre></code>
+* Create a sky image and select source and background region:
+<pre><code>%>>evselect table=filtered.fits withimageset=true imageset=image4040.fits xcolumn=X ycolumn=Y imagebinning=binSize ximagebinsize=40 yimagebinsize=40
+%>>ds9 image4040.fit
+</pre></code>
+* Extract source and background spectra, response files and light curve:
+<pre><code>%>>evselect table=filtered.fits withspectrumset=yes spectrumset=spectrum.fits energycolumn=PI withspecranges=yes specchannelmin=0 specchannelmax=20479 spectralbinsize=5 expression='((X,Y) IN circle(23965.507,26545.495,1200)) && (FLAG==0) && (PATTERN<=4)'
+%>>evselect table=filtered.fits withspectrumset=yes spectrumset=background.fits energycolumn=PI withspecranges=yes specchannelmin=0 specchannelmax=20479 spectralbinsize=5 expression='((X,Y) IN circle(26405.507,29075.495,1200)) && (FLAG==0) && (PATTERN<=4)'
+%>>backscale spectrumset=spectrum.fits badpixlocation=filtered.fits
+%>>backscale spectrumset=background.fits badpixlocation=filtered.fits
+%>>rmfgen spectrumset=spectrum.fits rmfset=spectrum.rmf
+%>>arfgen spectrumset=spectrum.fits arfset=spectrum.arf withrmfset=yes rmfset=spectrum.rmf badpixlocation=filtered.fits
+%>>specgroup spectrumset=spectrum.fits minSN=10 rmfset=spectrum.rmf arfset=spectrum.arf backgndset=background.fits
+%>>evselect table=filtered.fits withrateset=yes rateset=lightcurve.fits timecolumn=TIME timebinsize=1 expression='((X,Y) IN circle(23965.507,26545.495,1200))'
+</pre></code>
 
 
-<figure class="half">
-    <img src="https://github.com/honghui-liu/Data-Reduction-Notes/blob/master/Images/source.png" width="300"/>
-    <img src="https://github.com/honghui-liu/Data-Reduction-Notes/blob/master/Images/background.png" width="300"/>
-</figure>
