@@ -39,3 +39,4 @@ Decompress the data to any directory you want but do remember where it is. In th
 * The pipeline:
 <pre><code>%>>epproc 
 </pre></code>
+![source](https://github.com/honghui-liu/Data-Reduction-Notes/blob/master/Images/source.png)![background](https://github.com/honghui-liu/Data-Reduction-Notes/blob/master/Images/background.png)
