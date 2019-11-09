@@ -39,7 +39,14 @@ Decompress the data to any directory you want but do remember where it is. In th
 * The pipeline:
 <pre><code>%>>epproc 
 </pre></code>
+* Exclude background flaring
+<pre><code>%>>evselect table=2640_0741330101_EPN_U002_ImagingEvts.ds:EVENTS expression='(PATTERN==0) && (PI in [10000:12000])' withrateset=yes rateset=rate.fits maketimecolumn=yes timecolumn=TIME timebinsize=50 makeratecolumn=yes
+%>>tabgtigen table=rate.fits expression='RATE<=0.1' gtiset=gti.fits
+%>>evselect table=2640_0741330101_EPN_U002_ImagingEvts.ds:EVENTS withfilteredset=true filteredset=filtered.fits keepfilteroutput=true destruct=true expression='(gti(gti.fits,TIME) && (PI in [100:15000]) && (PATTERN<=4))'
+</pre></code>
+
+
 <figure class="half">
-    <img src="https://github.com/honghui-liu/Data-Reduction-Notes/blob/master/Images/source.png" width="400"/>
-    <img src="https://github.com/honghui-liu/Data-Reduction-Notes/blob/master/Images/background.png" width="400"/>
+    <img src="https://github.com/honghui-liu/Data-Reduction-Notes/blob/master/Images/source.png" width="300"/>
+    <img src="https://github.com/honghui-liu/Data-Reduction-Notes/blob/master/Images/background.png" width="300"/>
 </figure>
