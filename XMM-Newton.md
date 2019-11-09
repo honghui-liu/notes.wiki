@@ -11,3 +11,31 @@ To reduce data of XMM-Newton, the XMM-Newton Science Analysis System (SAS) has t
 https://www.cosmos.esa.int/web/xmm-newton/sas-installation/  
 Some tools are prerequired to install SAS:  
 https://www.cosmos.esa.int/web/xmm-newton/sas-requirements
+
+### Calibration
+Current Calibration Files (CCF) are needed to reduce data of XMM-Newton. The CCF can be downloaded here:  
+https://heasarc.gsfc.nasa.gov/docs/xmm/xmmgof_mirror.html
+
+### Reduction
+* To download Observation Data Files (ODF):  
+https://www.cosmos.esa.int/web/xmm-newton/xsa  
+Decompress the data to any directory you want but do remember where it is. In this example, the ODF files are in directory: /home/honghui/fairall-9/0741330101/odf 
+* To set the environment for SAS:
+    - Initiate SAS
+    <pre><code>. /home/honghui/xmmsas_20190531_1155/setsas.sh </pre></code>
+    - Set environment variables
+    <pre><code>%>>export SAS_CCFPATH=/home/honghui/CCF    
+  %>>export SAS_ODF=/home/honghui/fairall-9/0741330101/odf 
+  %>>export SAS_CCF=/home/honghui/fairall-9/0741330101/odf </pre></code>
+* To get the CCF Index File (CIF):
+<pre><code>%>>cd $SAS_ODF  
+%>>cifbuild withccfpath=no analysisdate=now category=XMMCCF fullpath=yes
+%>>export SAS_CCF=/home/honghui/fairall-9/0741330101/odf/ccf.cif
+</pre></code>
+* To extract data from calibration data base:
+<pre><code>%>>odfingest odfdir=$SAS_ODF outdir=$SAS_ODF
+%>>export SAS_ODF=/home/honghui/fairall-9/0741330101/odf/2640_0741330101_SCX00000SUM.SAS
+</pre></code>
+* The pipeline:
+<pre><code>%>>epproc 
+</pre></code>
