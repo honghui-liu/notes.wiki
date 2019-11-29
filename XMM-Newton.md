@@ -61,6 +61,7 @@ Please refer to the [thread](https://www.cosmos.esa.int/web/xmm-newton/sas-threa
 </pre></code>
 
 ## For RGS
+The best guide is the [RGS thread](https://www.cosmos.esa.int/web/xmm-newton/sas-thread-rgs).
 ### Get the spectra
 <pre><code>%>>export SAS_ODF=/Users/honghui/projects/LLAGN/0500670201/odf/
 %>>export SAS_CCF=/Users/honghui/projects/LLAGN/0500670201/odf/
