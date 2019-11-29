@@ -60,4 +60,28 @@ Please refer to the [thread](https://www.cosmos.esa.int/web/xmm-newton/sas-threa
 %>>evselect table=filtered.fits withrateset=yes rateset=lightcurve.fits timecolumn=TIME timebinsize=1 expression='((X,Y) IN circle(23965.507,26545.495,1200))'
 </pre></code>
 
+## For RGS
+### Get the spectra
+<pre><code>%>>export SAS_ODF=/Users/honghui/projects/LLAGN/0500670201/odf/
+%>>export SAS_CCF=/Users/honghui/projects/LLAGN/0500670201/odf/
+%>>. ~/softwares/sas_18.0.0-Darwin-16.7.0-64/sas-ini.sh 
+%>>cd odf/
+%>>cifbuild
+%>>export SAS_CCF=/Users/honghui/projects/LLAGN/0500670201/odf/ccf.cif
+%>>odfingest
+%>>export SAS_ODF=/Users/honghui/projects/LLAGN/0500670201/odf/1405_0500670201_SCX00000SUM.SAS
+%>>mkdir rgs
+%>>cd rgs/
+%>>rgsproc withsrc=yes srclabel=RXJ1720.1+2638 srcstyle=radec srcra=260.0415042 srcdec=+26.6251250
+</pre></code>
 
+### Check background flaring
+<pre><code>%>>evselect table=P0500670301R1S004EVENLI0000.FIT timebinsize=100 rateset=rgs1_background_lc.fits makeratecolumn=yes maketimecolumn=yes expression='(CCDNR==9) && (REGION(P0500670301R1S004SRCLI_0000.FIT:RGS1_BACKGROUND,M_LAMBDA,XDSP_CORR))'
+%>>lcurve nser=1 cfile1=rgs1_background_lc.fits window="-" dtnb=100 outfile="lc" plot=yes plotdev="/xs"
+%>>tabgtigen table=rgs1_background_lc.fits gtiset=my_low_back.fits expression='(RATE<0.1)'
+%>>rgsproc entrystage=3:filter auxgtitables=my_low_back.fits
+</pre></code>
+
+### To combine the spectra of RGS1 and RGS2
+<pre><code>%>>rgscombine pha='P0500670201R1S004SRSPEC1003.FIT P0500670201R2S005SRSPEC1003.FIT' rmf='P0500670201R1S004RSPMAT1003.FIT P0500670201R2S005RSPMAT1003.FIT' bkg='P0500670201R1S004BGSPEC1003.FIT P0500670201R2S005BGSPEC1003.FIT' filepha='02-r12_o1_srspec.pha' filermf='02-r12_o1_rmf.fits' filebkg='02-r12_o1_bgspec.fits'
+</pre></code>
